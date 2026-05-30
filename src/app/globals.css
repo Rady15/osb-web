@@ -1,0 +1,252 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-cairo);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* OSB Brand Colors */
+  --color-osb-navy: #06182C;
+  --color-osb-royal: #1E65B5;
+  --color-osb-cyan: #2A9DFF;
+  --color-osb-cyan-light: #59B2FF;
+  --color-osb-neutral: #FAFCFF;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #FAFCFF;
+  --foreground: #06182C;
+  --card: #FFFFFF;
+  --card-foreground: #06182C;
+  --popover: #FFFFFF;
+  --popover-foreground: #06182C;
+  --primary: #1E65B5;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EFF6FF;
+  --secondary-foreground: #06182C;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #EFF6FF;
+  --accent-foreground: #06182C;
+  --destructive: #EF4444;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #2A9DFF;
+  --chart-1: #1E65B5;
+  --chart-2: #2A9DFF;
+  --chart-3: #59B2FF;
+  --chart-4: #06182C;
+  --chart-5: #94A3B8;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #06182C;
+  --sidebar-primary: #1E65B5;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EFF6FF;
+  --sidebar-accent-foreground: #06182C;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #2A9DFF;
+}
+
+.dark {
+  --background: #06182C;
+  --foreground: #FAFCFF;
+  --card: #0A2340;
+  --card-foreground: #FAFCFF;
+  --popover: #0A2340;
+  --popover-foreground: #FAFCFF;
+  --primary: #2A9DFF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #0F2D4A;
+  --secondary-foreground: #FAFCFF;
+  --muted: #0F2D4A;
+  --muted-foreground: #94A3B8;
+  --accent: #0F2D4A;
+  --accent-foreground: #FAFCFF;
+  --destructive: #EF4444;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #2A9DFF;
+  --chart-1: #2A9DFF;
+  --chart-2: #59B2FF;
+  --chart-3: #1E65B5;
+  --chart-4: #FAFCFF;
+  --chart-5: #64748B;
+  --sidebar: #0A2340;
+  --sidebar-foreground: #FAFCFF;
+  --sidebar-primary: #2A9DFF;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #0F2D4A;
+  --sidebar-accent-foreground: #FAFCFF;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #2A9DFF;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A9DFF40;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2A9DFF80;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, #1E65B5, #2A9DFF, #59B2FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glassmorphic card */
+.glass-card {
+  background: rgba(6, 24, 44, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 101, 181, 0.08);
+}
+
+.dark .glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(42, 157, 255, 0.1);
+}
+
+/* Glow effect */
+.glow-effect {
+  box-shadow: 0 0 30px rgba(42, 157, 255, 0.15), 0 0 60px rgba(42, 157, 255, 0.05);
+}
+
+/* Gradient border */
+.gradient-border {
+  position: relative;
+  background-clip: padding-box;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #1E65B5, #2A9DFF, #59B2FF);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+.gradient-border:hover::before {
+  opacity: 1;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+/* Pulse glow animation */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(42, 157, 255, 0.3), 0 0 40px rgba(42, 157, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(42, 157, 255, 0.5), 0 0 60px rgba(42, 157, 255, 0.2);
+  }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Floating label styles */
+.floating-label-group {
+  position: relative;
+}
+.floating-label-group input:focus ~ label,
+.floating-label-group input:not(:placeholder-shown) ~ label,
+.floating-label-group textarea:focus ~ label,
+.floating-label-group textarea:not(:placeholder-shown) ~ label {
+  transform: translateY(-1.75rem) scale(0.85);
+  color: #2A9DFF;
+}
+
+/* Geometric grid background */
+.geo-grid {
+  background-image:
+    linear-gradient(rgba(42, 157, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 157, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Timeline path animation */
+.timeline-path {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+}
+.timeline-path.animate {
+  transition: stroke-dashoffset 2s ease-out;
+  stroke-dashoffset: 0;
+}
