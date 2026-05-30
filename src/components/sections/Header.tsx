@@ -82,10 +82,12 @@ export default function Header() {
           {/* Right side - Logo (RTL) */}
           <div className="flex items-center gap-3 shrink-0">
             <a href="#hero" onClick={(e) => { e.preventDefault(); handleNavClick('#hero') }}>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl md:text-3xl font-extrabold gradient-text tracking-tight">
-                  OSB
-                </span>
+              <div className="flex items-center gap-3">
+                <img
+                  src="/osb.png"
+                  alt="OSB - One Stop Business"
+                  className="h-10 md:h-12 w-auto object-contain"
+                />
                 <span className="hidden sm:block text-xs text-osb-navy/60 font-medium leading-tight">
                   نشخّص. نوجّه. ننفّذ.
                 </span>
@@ -133,8 +135,12 @@ export default function Header() {
                   <SheetTitle className="sr-only">القائمة الرئيسية</SheetTitle>
                   <div className="flex flex-col gap-6 pt-8 pr-2">
                     {/* Mobile Logo */}
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="text-2xl font-extrabold gradient-text">OSB</span>
+                    <div className="flex items-center gap-3 mb-2">
+                      <img
+                        src="/osb.png"
+                        alt="OSB - One Stop Business"
+                        className="h-10 w-auto object-contain"
+                      />
                       <span className="text-xs text-osb-navy/60 font-medium">نشخّص. نوجّه. ننفّذ.</span>
                     </div>
 

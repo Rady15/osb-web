@@ -99,3 +99,37 @@ Stage Summary:
 - ServicesSection: 8 service cards, responsive grid, gradient number badges, glass-card + gradient-border hover, staggered scroll animations, indicator pills for service 1
 - CustomerJourney: scroll-linked SVG timeline animation (useScroll + useTransform pathLength), 9 steps with numbered gradient circles, alternating desktop/mobile layouts, 4 process detail cards
 - Both components use 'use client', Framer Motion, glass-card/gradient-border/glow-effect CSS utilities, OSB brand colors, Arabic RTL layout
+
+---
+Task ID: 3
+Agent: Main Orchestrator
+Task: Redesign methodology section with arrow cards + Create core values parallax section
+
+Work Log:
+- Read ProblemSection.tsx to understand the arrow-card design pattern
+- Read AboutSection.tsx to understand the current methodology and core values layout
+- Downloaded core values background image (original URL was blocked by captcha, generated via AI image generation instead)
+- Generated professional blue-toned business background image (1344x768) → /public/core-values-bg.jpg
+- Redesigned methodology section: replaced zigzag cube layout with arrow-shaped cards matching ProblemSection style
+  - 4 arrow cards with alternating Royal Blue (#1E65B5) / Electric Cyan (#2A9DFF)
+  - Each card has: icon circle (white/20 backdrop-blur), title + description text, numbered badge (01-04)
+  - Arrow pointer SVG triangle on the left side
+  - Connecting arrow SVGs between cards
+  - Slide-in animations alternating from left/right
+- Redesigned core values section: replaced bento grid with parallax background section
+  - Background image uses Framer Motion useScroll + useTransform for true parallax effect (works on all devices including iOS)
+  - Background moves at 30% slower rate than content (-15% to +15% Y transform)
+  - Dark navy overlay (85-90% opacity) with gradient accents for text readability
+  - Glassmorphic value cards with white/10 background, backdrop-blur-md, hover effects
+  - 5 core values displayed in responsive grid (1/2/3 columns)
+  - Staggered fade-in-up animations for cards
+- Extracted ValueCard as separate sub-component for cleaner code
+- Removed unused CubeBlock, StepRow, MobileStep sub-components and stepColors/old coreValues data
+- Lint passed with no errors
+- Dev server compiled successfully
+
+Stage Summary:
+- Methodology section now uses arrow-card design identical to ProblemSection
+- Core values section uses parallax background image with scroll-linked animation
+- Both sections responsive, animated, and consistent with OSB design system
+- Background image: /public/core-values-bg.jpg (AI-generated professional business image)

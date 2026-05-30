@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   keywords: "تأسيس شركة في السعودية, خدمات أعمال متكاملة, محاسب قانوني معتمد السعودية, محامي تجاري الرياض, تسويق رقمي السعودية, استشارات أعمال مجانية, دراسة جدوى اقتصادية, متابعة إجراءات حكومية, تأجير مكاتب مجهزة, اختيار الكيان القانوني المناسب, One Stop Business السعودية",
   authors: [{ name: "OSB — One Stop Business" }],
   icons: {
-    icon: "/logo.svg",
+    icon: "/osb.png",
   },
   openGraph: {
     title: "OSB | One Stop Business — كل ما يحتاجه بزنسك في تواصل واحد",

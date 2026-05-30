@@ -97,10 +97,12 @@ export default function ValueProposition() {
               <div className="absolute inset-0 -m-8 rounded-[32px] bg-gradient-to-bl from-osb-cyan/20 to-osb-royal/20 blur-3xl" />
 
               <div className="relative rounded-[32px] bg-gradient-to-bl from-osb-navy to-osb-royal p-10 md:p-12 text-center shadow-2xl shadow-osb-cyan/20 animate-pulse-glow">
-                <span className="text-4xl md:text-5xl font-extrabold text-white tracking-wide">
-                  OSB
-                </span>
-                <p className="mt-2 text-osb-cyan-light/80 text-sm font-medium">
+                <img
+                  src="/osb.png"
+                  alt="OSB - One Stop Business"
+                  className="h-16 md:h-20 w-auto object-contain mx-auto"
+                />
+                <p className="mt-3 text-osb-cyan-light/80 text-sm font-medium">
                   One Stop Business
                 </p>
               </div>

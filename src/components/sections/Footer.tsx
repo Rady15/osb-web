@@ -33,9 +33,11 @@ export default function Footer() {
           className="pt-14 pb-10 border-b border-white/10"
         >
           <div className="flex flex-col md:flex-row items-start gap-6">
-            <span className="text-3xl font-extrabold gradient-text shrink-0">
-              OSB
-            </span>
+            <img
+              src="/osb.png"
+              alt="OSB - One Stop Business"
+              className="h-14 w-auto object-contain shrink-0"
+            />
             <p className="text-white/60 text-sm md:text-base leading-relaxed max-w-xl">
               كل ما يحتاجه بزنسك في تواصل واحد. نشخّص فكرتك، نحدد الكيان الصح، ونوجّهك خطوة بخطوة.
             </p>
