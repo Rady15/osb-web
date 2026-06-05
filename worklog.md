@@ -133,3 +133,37 @@ Stage Summary:
 - Core values section uses parallax background image with scroll-linked animation
 - Both sections responsive, animated, and consistent with OSB design system
 - Background image: /public/core-values-bg.jpg (AI-generated professional business image)
+
+---
+Task ID: 4
+Agent: Main Orchestrator
+Task: Redesign Services section with alternating image/text zigzag layout
+
+Work Log:
+- Generated 8 service images using AI image generation CLI:
+  - service-company-formation.jpg (Company formation)
+  - service-legal.jpg (Legal consultation)
+  - service-accounting.jpg (Accounting)
+  - service-marketing.jpg (Digital marketing)
+  - service-systems.jpg (Business systems)
+  - service-offices.jpg (Office rental)
+  - service-feasibility.jpg (Feasibility studies)
+  - service-government.jpg (Government compliance)
+- Redesigned ServicesSection.tsx with alternating zigzag layout:
+  - Odd services (1,3,5,7): Image on right, Text on left (in RTL)
+  - Even services (2,4,6,8): Text on right, Image on left (in RTL)
+  - Each ServiceRow is a self-contained component with its own useInView hook
+  - Images displayed in rounded-[32px] containers with 16/10 aspect ratio
+  - Number badges and icon badges overlaid on images
+  - Gradient separator lines between service rows
+  - Hover effects: image scale-105, "Learn more" arrow animation
+  - Scroll-triggered fade-in-up animation for each row
+- Lint passed, dev server compiles cleanly
+- Verified via Agent Browser + VLM: alternating zigzag pattern confirmed working
+
+Stage Summary:
+- Services section now uses alternating image/text zigzag layout
+- 8 AI-generated professional images paired with service descriptions
+- Each row alternates: image | text → text | image
+- Responsive design (stacked on mobile, side-by-side on desktop)
+- All images stored in /public/service-*.jpg
