@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Cairo } from "next/font/google";
+import { Zain } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
-const cairo = Cairo({
-  variable: "--font-cairo",
+const zain = Zain({
+  variable: "--font-zain",
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["200", "300", "400", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   keywords: "تأسيس شركة في السعودية, خدمات أعمال متكاملة, محاسب قانوني معتمد السعودية, محامي تجاري الرياض, تسويق رقمي السعودية, استشارات أعمال مجانية, دراسة جدوى اقتصادية, متابعة إجراءات حكومية, تأجير مكاتب مجهزة, اختيار الكيان القانوني المناسب, One Stop Business السعودية",
   authors: [{ name: "OSB — One Stop Business" }],
   icons: {
-    icon: "/osb.png",
+    icon: "/icon.png",
   },
   openGraph: {
     title: "OSB | One Stop Business — كل ما يحتاجه بزنسك في تواصل واحد",
@@ -33,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
       <body
-        className={`${cairo.variable} font-sans antialiased bg-background text-foreground`}
+        className={`${zain.variable} font-sans antialiased bg-background text-foreground`}
       >
         {children}
         <Toaster />

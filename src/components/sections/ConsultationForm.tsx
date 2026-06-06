@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import emailjs from '@emailjs/browser'
 import { Loader2, CheckCircle2, ShieldCheck, Hand, Banknote } from 'lucide-react'
 import confetti from 'canvas-confetti'
 
@@ -91,6 +92,17 @@ export default function ConsultationForm() {
       })
 
       if (response.ok) {
+        emailjs.send(
+          process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+          process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+          {
+            name: data.name,
+            phone: data.phone,
+            email: data.email,
+            businessType: data.businessType || '—',
+          },
+          process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+        )
         fireConfetti()
         setIsSubmitted(true)
       }
@@ -145,7 +157,8 @@ export default function ConsultationForm() {
             transition={{ duration: 0.6, ease: 'easeOut' }}
             className="space-y-6 text-center lg:text-right"
           >
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight inline-flex items-center gap-3">
+              <img src="/icon.png" alt="" className="w-8 h-8 md:w-10 md:h-10 shrink-0" />
               <span className="gradient-text">احجز استشارتك المجانية</span>
             </h2>
 

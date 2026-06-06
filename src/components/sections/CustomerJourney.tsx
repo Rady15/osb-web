@@ -339,7 +339,8 @@ export default function CustomerJourney() {
           transition={{ duration: 0.7, ease: 'easeOut' }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold gradient-text mb-4">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold gradient-text mb-4 inline-flex items-center gap-3">
+            <img src="/icon.png" alt="" className="w-8 h-8 md:w-10 md:h-10 shrink-0" />
             رحلتك معنا
           </h2>
         </motion.div>
@@ -638,8 +639,9 @@ export default function CustomerJourney() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.6 }}
-            className="text-2xl md:text-3xl font-extrabold gradient-text text-center mb-10"
+            className="text-2xl md:text-3xl font-extrabold gradient-text text-center mb-10 inline-flex items-center gap-3"
           >
+            <img src="/icon.png" alt="" className="w-7 h-7 md:w-9 md:h-9 shrink-0" />
             كيف نعمل معك؟
           </motion.h3>
 

@@ -2,7 +2,6 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import Image from 'next/image'
 import {
   Building2,
   Scale,
@@ -47,7 +46,7 @@ const services: Service[] = [
     title: 'الاستشارات القانونية',
     description:
       'قبل توقيع أي عقد أو اتخاذ أي خطوة قانونية، اجعلنا نقطة البداية. ندرس موقفك، نوضح لك المخاطر المحتملة، ثم نوجه بالجهة المناسبة لضمان حماية مصلحتك. كما نعمل على صياغة العقود ومراجعتها، التمثيل أمام الجهات القضائية والإدارية، وضمان الامتثال الكامل للأنظمة السعودية.',
-    image: '/service-legal.jpg',
+    image: '/service-legal.png',
   },
   {
     number: 3,
@@ -55,7 +54,7 @@ const services: Service[] = [
     title: 'المحاسبة اليومية والمالية',
     description:
       'الأرقام الخطأ تقود لقرارات خاطئة. نحدد لك أي نظام محاسبي يناسب حجم عملك ومرحلته — ثم نوصلك بمحاسب قانوني معتمد يضمن توافقك مع متطلبات هيئة الزكاة والضريبة والجمارك. محاسبة يومية، قوائم مالية، إقرارات ضريبية.',
-    image: '/service-accounting.jpg',
+    image: '/service-accounting.png',
   },
   {
     number: 4,
@@ -63,7 +62,7 @@ const services: Service[] = [
     title: 'التسويق الرقمي وبناء العلامة التجارية',
     description:
       'كثيرون يصرفون على التسويق قبل أن يكون المنتج والرسالة واضحَين. نساعدك في تحديد موقعك التنافسي وجمهورك المستهدف أولاً — ثم نبني الاستراتيجية التسويقية الصحيحة وننفذها. هوية بصرية، إدارة حسابات، إنتاج محتوى، وإعلانات مدفوعة بنتائج قابلة للقياس.',
-    image: '/service-marketing.jpg',
+    image: '/service-marketing.png',
   },
   {
     number: 5,
@@ -87,7 +86,7 @@ const services: Service[] = [
     title: 'دراسات الجدوى الاقتصادية',
     description:
       'قبل أن تستثمر — نقرأ السوق معك. دراسات جدوى مبنية على بيانات حقيقية تعطيك إجابة واضحة: هل هذا المشروع مجدٍ؟ متى؟ وكيف؟ تحليل السوق، دراسة المنافسين، التوقعات المالية، وتقييم المخاطر.',
-    image: '/service-feasibility.jpg',
+    image: '/service-feasibility.png',
   },
   {
     number: 8,
@@ -95,7 +94,7 @@ const services: Service[] = [
     title: 'المتابعة الحكومية وإدارة المنصات الرسمية',
     description:
       'الإجراءات الحكومية معقدة ومتغيرة — لا تضيّع وقتك فيها. نتولى متابعة كل منصة رسمية نيابةً عنك نجدد تراخيصك، ندير تصاريحك، ونبقيك ممتثلاً دائماً — دون أن تراجع أي جهة بنفسك.',
-    image: '/service-government.jpg',
+    image: '/service-government.png',
   },
 ]
 
@@ -132,29 +131,26 @@ function ServiceRow({
           {/* Image Side */}
           <div className="w-full md:w-1/2 shrink-0">
             <div className="relative overflow-hidden rounded-[24px] md:rounded-[32px] aspect-[16/10] shadow-xl shadow-osb-navy/8">
-              <Image
+              <img
                 src={service.image}
                 alt={service.title}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 50vw"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               {/* Overlay gradient */}
               <div className="absolute inset-0 bg-gradient-to-t from-osb-navy/30 via-transparent to-transparent pointer-events-none" />
 
-              {/* Number badge on image */}
-              <div
-                className="absolute top-4 right-4 md:top-6 md:right-6 inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full text-white font-bold text-sm md:text-base shadow-lg"
-                style={{
-                  background: 'linear-gradient(135deg, #1E65B5, #2A9DFF, #59B2FF)',
-                }}
-              >
-                {service.number}
-              </div>
-
               {/* Icon badge on image */}
               <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6 w-11 h-11 md:w-14 md:h-14 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-lg border border-white/30">
                 <Icon className="w-5 h-5 md:w-7 md:h-7 text-osb-royal" />
+              </div>
+
+              {/* OSB Logo watermark */}
+              <div className="absolute bottom-4 right-4 md:bottom-6 md:right-6 w-16 md:w-20 opacity-40">
+                <img
+                  src="/osb.png"
+                  alt="OSB"
+                  className="w-full h-auto brightness-0 invert"
+                />
               </div>
             </div>
           </div>
@@ -262,7 +258,8 @@ export default function ServicesSection() {
           transition={{ duration: 0.7, ease: 'easeOut' }}
           className="text-center mb-16 md:mb-20"
         >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold gradient-text mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold gradient-text mb-6 inline-flex items-center gap-3">
+            <img src="/icon.png" alt="" className="w-8 h-8 md:w-10 md:h-10 shrink-0" />
             خدماتنا
           </h2>
           <p className="text-base md:text-lg leading-relaxed text-osb-navy/60 max-w-3xl mx-auto">

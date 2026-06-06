@@ -21,7 +21,6 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { name, phone, email, businessType } = body;
 
-    // Basic validation
     if (!name || !phone || !email) {
       return NextResponse.json(
         { error: 'الحقول المطلوبة غير مكتملة' },
@@ -29,7 +28,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Save to database using Prisma
     const consultation = await db.consultation.create({
       data: { name, phone, email, businessType },
     });

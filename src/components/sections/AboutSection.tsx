@@ -3,10 +3,6 @@
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import {
-  Ear,
-  Compass,
-  Rocket,
-  Heart,
   Eye,
   Shield,
   Layers,
@@ -18,46 +14,6 @@ import {
   Handshake,
   type LucideIcon,
 } from 'lucide-react'
-
-/* ============ METHODOLOGY DATA ============ */
-const methodologySteps = [
-  {
-    number: 1,
-    title: 'نسمع فكرتك أولاً',
-    icon: Ear,
-    description:
-      'نبدأ بفهم نشاطك، أهدافك، والتحديات التي تواجهها حتى نبني الحل على احتياجك الحقيقي — لا على افتراضات عامة.',
-  },
-  {
-    number: 2,
-    title: 'نحدد طريقك ثانياً',
-    icon: Compass,
-    description:
-      'نحلل وضعك ونحدد لك المسار الأنسب، من نوع الكيان القانوني إلى الخدمات والخطوات التي يحتاجها مشروعك في مرحلته الحالية.',
-  },
-  {
-    number: 3,
-    title: 'ننفّذ معك ثالثاً',
-    icon: Rocket,
-    description:
-      'بعد وضوح الخطة، نبدأ بتنفيذ الإجراءات والخدمات المطلوبة بالتنسيق مع الجهات والشركاء المختصين.',
-  },
-  {
-    number: 4,
-    title: 'نرافقك دائماً',
-    icon: Heart,
-    description:
-      'لا تنتهي علاقتنا عند التنفيذ — نبقى معك للمتابعة، التوجيه، ودعم نمو مشروعك في كل مرحلة.',
-  },
-]
-
-/* Alternating colors matching ProblemSection */
-const methodColors = [
-  { bg: '#1E65B5', shadow: 'rgba(30,101,181,0.3)' },   // Royal Blue
-  { bg: '#2A9DFF', shadow: 'rgba(42,157,255,0.3)' },    // Electric Cyan
-  { bg: '#1E65B5', shadow: 'rgba(30,101,181,0.3)' },    // Royal Blue
-  { bg: '#2A9DFF', shadow: 'rgba(42,157,255,0.3)' },    // Electric Cyan
-]
 
 const investmentTypes = [
   { label: 'الشركات السعودية المحلية', icon: Building },
@@ -93,106 +49,6 @@ const coreValues = [
     icon: Zap,
   },
 ]
-
-/* ============ ARROW CARD (same style as ProblemSection) ============ */
-function MethodArrowCard({
-  step,
-  index,
-  isInView,
-}: {
-  step: (typeof methodologySteps)[0]
-  index: number
-  isInView: boolean
-}) {
-  const Icon = step.icon
-  const color = methodColors[index]
-  const isEven = index % 2 === 1
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: isEven ? 60 : -60, scale: 0.95 }}
-      animate={
-        isInView
-          ? { opacity: 1, x: 0, scale: 1 }
-          : { opacity: 0, x: isEven ? 60 : -60, scale: 0.95 }
-      }
-      transition={{
-        duration: 0.6,
-        delay: index * 0.15,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="group relative"
-    >
-      {/* Main arrow card */}
-      <div
-        className="relative flex items-center gap-3 sm:gap-4 md:gap-5 rounded-l-[16px] md:rounded-l-[20px] overflow-hidden transition-all duration-300 group-hover:scale-[1.02] group-hover:shadow-xl"
-        style={{
-          background: color.bg,
-          boxShadow: `0 4px 20px ${color.shadow}`,
-        }}
-      >
-        <div className="flex items-center gap-3 sm:gap-4 md:gap-5 px-4 sm:px-5 md:px-7 py-4 md:py-5 w-full">
-          {/* Icon circle */}
-          <div className="shrink-0 w-11 h-11 md:w-14 md:h-14 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/25">
-            <Icon className="w-5 h-5 md:w-6 md:h-6 text-white" />
-          </div>
-
-          {/* Text content */}
-          <div className="flex-1 min-w-0">
-            <p className="text-white font-bold text-sm md:text-base lg:text-lg leading-relaxed">
-              {step.title}
-            </p>
-            <p className="text-white/75 text-xs md:text-sm leading-relaxed mt-1 line-clamp-2">
-              {step.description}
-            </p>
-          </div>
-
-          {/* Number badge */}
-          <div className="shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/25">
-            <span className="text-white font-bold text-sm md:text-base">
-              {String(step.number).padStart(2, '0')}
-            </span>
-          </div>
-        </div>
-
-        {/* Arrow pointer (CSS triangle) on the left side (RTL visual right) */}
-        <div
-          className="absolute top-0 left-0 -translate-x-full h-full flex items-center"
-          style={{ color: color.bg }}
-        >
-          <svg
-            width="30"
-            height="100%"
-            viewBox="0 0 30 100"
-            preserveAspectRatio="none"
-            className="h-full"
-          >
-            <polygon points="30,0 30,100 0,50" fill="currentColor" />
-          </svg>
-        </div>
-      </div>
-
-      {/* Connecting arrow between cards */}
-      {index < methodologySteps.length - 1 && (
-        <div className="flex justify-center py-1">
-          <motion.div
-            initial={{ opacity: 0, scaleY: 0 }}
-            animate={isInView ? { opacity: 1, scaleY: 1 } : {}}
-            transition={{ duration: 0.4, delay: index * 0.15 + 0.3 }}
-          >
-            <svg width="20" height="20" viewBox="0 0 20 20" className="text-osb-navy/15">
-              <path
-                d="M10 0 L20 10 L10 20 L10 12 L0 12 L0 8 L10 8 Z"
-                fill="currentColor"
-                transform="rotate(90 10 10)"
-              />
-            </svg>
-          </motion.div>
-        </div>
-      )}
-    </motion.div>
-  )
-}
 
 /* ============ PARALLAX VALUE CARD ============ */
 function ValueCard({
@@ -265,8 +121,6 @@ export default function AboutSection() {
   const storyInView = useInView(storyRef, { once: true, margin: '-50px' })
   const investRef = useRef(null)
   const investInView = useInView(investRef, { once: true, margin: '-50px' })
-  const methodRef = useRef(null)
-  const methodInView = useInView(methodRef, { once: true, margin: '-80px' })
   const valuesRef = useRef(null)
   const valuesInView = useInView(valuesRef, { once: true, margin: '-50px' })
 
@@ -295,7 +149,8 @@ export default function AboutSection() {
             transition={{ duration: 0.7, ease: 'easeOut' }}
             className="text-center mb-14 md:mb-20"
           >
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-osb-navy inline-block">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-osb-navy inline-flex items-center gap-3">
+              <img src="/icon.png" alt="" className="w-8 h-8 md:w-10 md:h-10 shrink-0" />
               من نحن
             </h2>
             <div className="mt-3 mx-auto w-24 h-1.5 rounded-full bg-gradient-to-l from-osb-royal to-osb-cyan" />
@@ -309,18 +164,27 @@ export default function AboutSection() {
             transition={{ duration: 0.7, ease: 'easeOut', delay: 0.1 }}
             className="mb-12 md:mb-16"
           >
-            <div className="rounded-[32px] bg-white/80 backdrop-blur-sm border border-osb-cyan/10 p-8 md:p-12 shadow-lg shadow-osb-cyan/5">
-              <p className="text-osb-navy/80 leading-loose md:leading-loose text-base md:text-lg font-medium">
-                <span className="gradient-text font-bold">OSB — One Stop Business</span>{' '}
-                وُلدت من ملاحظة واحدة: OSB شركة سعودية متخصصة في تقديم حلول الأعمال
-                المتكاملة داخل المملكة العربية السعودية، نساعد رواد الأعمال
-                والمستثمرين والشركات الناشئة على بناء أعمالهم بطريقة صحيحة ومدروسة
-                من البداية وحتى التشغيل والتوسع. أسسنا OSB لتكون المحطة الأولى لكل
-                صاحب فكرة أو مشروع في المملكة العربية السعودية انطلقت OSB من فهم
-                حقيقي للتحديات التي تواجه أصحاب المشاريع في السوق السعودي، حيث يبدأ
-                الكثير من رواد الأعمال بالتنفيذ قبل التخطيط الصحيح، مما يؤدي إلى
-                قرارات مكلفة وتشتت بين الجهات والخدمات المختلفة.
-              </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center">
+              <div className="rounded-[32px] bg-white/80 backdrop-blur-sm border border-osb-cyan/10 p-8 md:p-12 shadow-lg shadow-osb-cyan/5">
+                <p className="text-osb-navy/80 leading-loose md:leading-loose text-base md:text-lg font-medium">
+                  <span className="gradient-text font-bold">OSB — One Stop Business</span>{' '}
+                  وُلدت من ملاحظة واحدة: OSB شركة سعودية متخصصة في تقديم حلول الأعمال
+                  المتكاملة داخل المملكة العربية السعودية، نساعد رواد الأعمال
+                  والمستثمرين والشركات الناشئة على بناء أعمالهم بطريقة صحيحة ومدروسة
+                  من البداية وحتى التشغيل والتوسع. أسسنا OSB لتكون المحطة الأولى لكل
+                  صاحب فكرة أو مشروع في المملكة العربية السعودية انطلقت OSB من فهم
+                  حقيقي للتحديات التي تواجه أصحاب المشاريع في السوق السعودي، حيث يبدأ
+                  الكثير من رواد الأعمال بالتنفيذ قبل التخطيط الصحيح، مما يؤدي إلى
+                  قرارات مكلفة وتشتت بين الجهات والخدمات المختلفة.
+                </p>
+              </div>
+              <div className="relative">
+                <img
+                  src="/about.png"
+                  alt="OSB - من نحن"
+                  className="w-full h-auto rounded-[32px] shadow-lg shadow-osb-cyan/10"
+                />
+              </div>
             </div>
           </motion.div>
 
@@ -366,47 +230,18 @@ export default function AboutSection() {
         </div>
       </div>
 
-      {/* ===== METHODOLOGY FRAMEWORK (Arrow Cards) ===== */}
+      {/* ===== METHODOLOGY FRAMEWORK ===== */}
       <div className="relative py-16 md:py-24">
-        {/* Background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-osb-neutral/50 to-background pointer-events-none" />
-
-        {/* Decorative circles */}
-        <div
-          className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full opacity-[0.04] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, #2A9DFF 0%, transparent 70%)' }}
-        />
-        <div
-          className="absolute -bottom-40 -left-40 w-[400px] h-[400px] rounded-full opacity-[0.03] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, #1E65B5 0%, transparent 70%)' }}
-        />
-
-        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          {/* Section Title */}
-          <motion.div
-            ref={methodRef}
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <motion.img
+            src="/منهجيتنا.png"
+            alt="منهجيتنا"
+            className="w-full h-auto"
             initial={{ opacity: 0, y: 30 }}
-            animate={methodInView ? { opacity: 1, y: 0 } : {}}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="text-center mb-14 md:mb-20"
-          >
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold leading-tight text-osb-navy">
-              منهجيّتنا في{' '}
-              <span className="gradient-text">أربع خطوات</span>
-            </h2>
-          </motion.div>
-
-          {/* Arrow Cards */}
-          <div className="space-y-0">
-            {methodologySteps.map((step, index) => (
-              <MethodArrowCard
-                key={step.number}
-                step={step}
-                index={index}
-                isInView={methodInView}
-              />
-            ))}
-          </div>
+          />
         </div>
       </div>
 
@@ -437,7 +272,8 @@ export default function AboutSection() {
               transition={{ duration: 0.7, ease: 'easeOut' }}
               className="text-center mb-14 md:mb-20"
             >
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold leading-tight text-white">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold leading-tight text-white inline-flex items-center gap-3">
+                <img src="/icon.png" alt="" className="w-8 h-8 md:w-10 md:h-10 shrink-0 brightness-0 invert" />
                 قيمنا <span className="text-osb-cyan">الأساسية</span>
               </h2>
               <div className="mt-4 mx-auto w-24 h-1.5 rounded-full bg-gradient-to-l from-osb-royal to-osb-cyan" />

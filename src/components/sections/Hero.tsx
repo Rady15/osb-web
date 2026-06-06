@@ -14,7 +14,7 @@ const heroImages = [
     alt: 'مكتب عصري',
   },
   {
-    src: '/hero-handshake.jpg',
+    src: '/hero-handshake.png',
     alt: 'شراكة أعمال',
   },
   {
@@ -56,7 +56,7 @@ function AnimatedHeading() {
   return (
     <div className="space-y-4">
       <motion.h1
-        className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight"
+        className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold leading-tight"
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
@@ -77,9 +77,16 @@ function AnimatedHeading() {
             </motion.span>
           ))}
         </span>
+      </motion.h1>
 
-        {/* Line 2 */}
-        <span className="flex flex-wrap justify-center gap-x-3 mt-2">
+      {/* Line 2 — smaller */}
+      <motion.div
+        className="text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold"
+        variants={staggerContainer}
+        initial="hidden"
+        animate="visible"
+      >
+        <span className="flex flex-wrap justify-center gap-x-3">
           {line2Words.map((word, i) => (
             <motion.span
               key={`l2-${i}`}
@@ -94,7 +101,7 @@ function AnimatedHeading() {
             </motion.span>
           ))}
         </span>
-      </motion.h1>
+      </motion.div>
     </div>
   )
 }

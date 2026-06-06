@@ -1,14 +1,22 @@
 'use client'
 
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { Mail, Phone, MapPin, Clock, Twitter, Linkedin, Instagram } from 'lucide-react'
+import { usePathname } from 'next/navigation'
 
-const quickLinks = [
-  { label: 'الرئيسية', href: '#hero' },
-  { label: 'من نحن', href: '#about' },
-  { label: 'خدماتنا', href: '#services' },
-  { label: 'كيف نعمل', href: '#journey' },
-  { label: 'استشارة مجانية', href: '#consultation' },
+interface QuickLink {
+  label: string
+  href: string
+}
+
+const quickLinks: QuickLink[] = [
+  { label: 'الرئيسية', href: '/' },
+  { label: 'من نحن', href: '/about' },
+  { label: 'خدماتنا', href: '/services' },
+  { label: 'كيف نعمل', href: '/how-we-work' },
+  { label: 'استشارة مجانية', href: '/consultation' },
+  { label: 'تواصل معنا', href: '/contact' },
 ]
 
 const socialLinks = [
@@ -18,12 +26,29 @@ const socialLinks = [
 ]
 
 export default function Footer() {
-  return (
-    <footer className="mt-auto bg-[#06182C] text-white/80">
-      {/* Gradient separator */}
-      <div className="h-[1px] bg-gradient-to-l from-transparent via-osb-cyan/40 to-transparent" />
+  const pathname = usePathname()
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  return (
+    <footer className="relative mt-auto text-white/80 overflow-hidden">
+      {/* Background image */}
+      <div className="absolute inset-0">
+        <img
+          src="/footer.png"
+          alt=""
+          className="w-full h-full object-cover object-center"
+          aria-hidden
+        />
+      </div>
+
+      {/* Dark overlay for text readability */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#06182C]/90 via-[#06182C]/85 to-[#06182C]/95" />
+      {/* Brand gradient accent */}
+      <div className="absolute inset-0 bg-gradient-to-bl from-osb-royal/20 via-transparent to-osb-cyan/10" />
+
+      {/* Gradient separator at top */}
+      <div className="absolute top-0 right-0 left-0 h-[1px] bg-gradient-to-l from-transparent via-osb-cyan/40 to-transparent z-10" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top section - Logo + Description */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -36,7 +61,7 @@ export default function Footer() {
             <img
               src="/osb.png"
               alt="OSB - One Stop Business"
-              className="h-14 w-auto object-contain shrink-0"
+              className="h-14 w-auto object-contain shrink-0 brightness-0 invert"
             />
             <p className="text-white/60 text-sm md:text-base leading-relaxed max-w-xl">
               كل ما يحتاجه بزنسك في تواصل واحد. نشخّص فكرتك، نحدد الكيان الصح، ونوجّهك خطوة بخطوة.
@@ -55,16 +80,23 @@ export default function Footer() {
           >
             <h4 className="text-base font-bold text-white mb-4">روابط سريعة</h4>
             <ul className="space-y-3">
-              {quickLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-white/50 hover:text-osb-cyan transition-colors duration-300"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+              {quickLinks.map((link) => {
+                const isActive = pathname === link.href
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className={`text-sm transition-colors duration-300 ${
+                        isActive
+                          ? 'text-osb-cyan font-semibold'
+                          : 'text-white/50 hover:text-osb-cyan'
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
           </motion.div>
 

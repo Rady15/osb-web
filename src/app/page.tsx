@@ -10,7 +10,6 @@ import ServicesSection from '@/components/sections/ServicesSection'
 import CustomerJourney from '@/components/sections/CustomerJourney'
 import ConsultationForm from '@/components/sections/ConsultationForm'
 import Footer from '@/components/sections/Footer'
-import AdminPanel from '@/components/sections/AdminPanel'
 
 export default function Home() {
   return (
@@ -27,7 +26,6 @@ export default function Home() {
         <ConsultationForm />
       </main>
       <Footer />
-      <AdminPanel />
     </div>
   )
 }
